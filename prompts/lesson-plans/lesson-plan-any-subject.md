@@ -11,7 +11,6 @@
     - Class: [CLASS, e.g. JSS2]
     - Term: [TERM, e.g. First Term]
     - Topic: [TOPIC, e.g. Living things]
-    - Sub-topic: [SUB-TOPIC, e.g. Characteristics of living things]
     - Duration: [DURATION, e.g. 40 minutes]
     - Class size: [CLASS SIZE, e.g. 55 students]
     - Resources available: [RESOURCES AVAILABLE, e.g. chalkboard, charts, no projector, no electricity]
