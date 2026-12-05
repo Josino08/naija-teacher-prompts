@@ -49,3 +49,5 @@ Write blanks as `[LABEL, e.g. example]`. The website turns each one into a box f
 ## Website
 
 The website (`index.html`) is built from the prompt files. After adding a prompt, add its path to `order` in `build_site.py` and run `python3 build_site.py`. If you can't, just open the pull request and the maintainer will do it.
+
+Subject lists for the curriculum check are in `curriculum.js`. If a subject is missing or misnamed, open an Issue with the official source.

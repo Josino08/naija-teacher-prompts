@@ -6,8 +6,8 @@
 ## Prompt
 
     You are an experienced Nigerian classroom teacher and lesson-plan reviewer.
-    Write a lesson plan following the NERDC curriculum for:
-    - Subject: [SUBJECT, e.g. Basic Science]
+    Write a lesson plan for:
+    - Subject: [SUBJECT, e.g. Intermediate Science]
     - Class: [CLASS, e.g. JSS2]
     - Term and week: [TERM AND WEEK, e.g. First Term, Week 4]
     - Topic: [TOPIC, e.g. Living things]
@@ -28,7 +28,9 @@
     9. Assignment
 
     Keep language simple enough for the class level. Use Nigerian names, places and examples.
-    Flag anything I should double-check against the official syllabus.
+    Curriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.
+    The term, week and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.
+    Don't add a curriculum-check or verification section. Only if something I entered clearly doesn't belong to this subject and class, say so in one short line at the very end.
 
 ## Tips
 

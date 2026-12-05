@@ -11,5 +11,5 @@ for f in order:
     P.append({"id":f.split("/")[1][:-3],"cat":cats[f.split("/")[0]],"title":t.split("\n")[0].lstrip("# ").strip(),
               "prompt":body,"tips":[l[2:] for l in tips.split("\n") if l.startswith("- ")]})
 json.dump(P,open("prompts.json","w"),indent=1)
-open("index.html","w").write(open("site_template.html").read().replace("__DATA__",json.dumps(P)))
+open("index.html","w").write(open("site_template.html").read().replace("__DATA__",json.dumps(P)).replace("__CURR__",open("curriculum.js").read()))
 print(len(P),"prompts built")

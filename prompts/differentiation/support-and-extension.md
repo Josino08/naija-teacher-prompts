@@ -10,3 +10,4 @@
     - 3 core tasks for most of the class
     - 3 extension tasks for fast learners (real-world problems, puzzles, link to the next topic)
     Label each set and keep instructions short enough to write on the board.
+    Curriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above. Don't add a verification section.

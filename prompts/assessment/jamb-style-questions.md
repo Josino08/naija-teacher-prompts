@@ -14,7 +14,7 @@
     - Keep each question short enough to answer in about 1 minute, as in the computer-based test
     - After all the questions, give the answer key with a one-line explanation for each
     - Name the JAMB syllabus topic or objective each question tests
-    - Flag any question where you're unsure it matches the current syllabus
+    - Don't add a verification section; only if a question may be outside the syllabus, mark it with (check) after the question
 
 ## Tips
 

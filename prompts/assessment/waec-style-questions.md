@@ -11,6 +11,8 @@
     - [NUMBER OF THEORY QUESTIONS, e.g. 2] theory questions with sub-parts (a), (b), (c), and a marking guide showing marks per point
     State which skill each question tests (recall, understanding, application).
     Avoid trick questions. Use Nigerian contexts in word problems.
+    Base the content on [CURRICULUM, e.g. the revised 2025 NERDC curriculum] and the current WAEC syllabus for this subject.
+    Don't add a verification section.
 
 ## Tips
 

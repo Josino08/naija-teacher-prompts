@@ -10,6 +10,10 @@ Pick a prompt, fill in the boxes, and tap **Open in ChatGPT** or **Open in Claud
 
 Tried one? [Tell us how it went, or share your own prompt (1-minute form)](https://docs.google.com/forms/d/e/1FAIpQLSeibCllMPzYXDMj3xj_G-OCEaiJmhrOFGTJbV05XnlSHzUuOg/viewform).
 
+## Curriculum check
+
+The page asks for the class first, then accepts only subjects that exist for that class, using the NERDC approved subject list of 8 September 2025 ([source](https://www.nerdc.org.ng/Doc/NERDC-approved-subjects-notice.pdf)). The revised curriculum is rolled out one class at a time from 2025/26, starting with Primary 1, Primary 4, JSS1 and SS1, so the page picks the revised or pre-2025 list automatically for each class. Teachers can switch it if their state or school differs, and the chosen curriculum is written into the prompt. Subject lists live in `curriculum.js`.
+
 ## Why this exists
 
 Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work with different syllabuses (NERDC Basic Education and Senior Secondary curricula), different exams (WAEC, NECO, JAMB UTME), large classes, mixed resources, and frequent power cuts. These prompts are written for that reality.
