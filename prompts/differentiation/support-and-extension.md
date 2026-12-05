@@ -5,7 +5,7 @@
 
 ## Prompt
 
-    For the topic [TOPIC] in [SUBJECT], [CLASS], write:
+    For the topic [TOPIC, e.g. Fractions] in [SUBJECT, e.g. Mathematics], [CLASS, e.g. JSS1], write:
     - 3 support tasks for students who are struggling (simpler steps, worked examples, local examples)
     - 3 core tasks for most of the class
     - 3 extension tasks for fast learners (real-world problems, puzzles, link to the next topic)

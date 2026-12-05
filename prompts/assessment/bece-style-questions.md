@@ -5,7 +5,7 @@
 
 ## Prompt
 
-    Write [15] original BECE-style objective questions (A to D) on [TOPIC] in [SUBJECT] for [CLASS],
+    Write [NUMBER OF OBJECTIVE QUESTIONS, e.g. 15] original BECE-style objective questions (A to D) on [TOPIC, e.g. Simple machines] in [SUBJECT, e.g. Basic Technology] for [CLASS, e.g. JSS3],
     following the NERDC Basic Education curriculum. Add the answer key and a one-line reason for each answer.
-    Then write [2] short-answer questions with a simple marking scheme.
+    Then write [NUMBER OF SHORT-ANSWER QUESTIONS, e.g. 2] short-answer questions with a simple marking scheme.
     Keep the reading level suitable for 12 to 14 year olds.

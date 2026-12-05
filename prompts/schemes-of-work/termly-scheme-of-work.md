@@ -6,12 +6,12 @@
 ## Prompt
 
     Act as a Head of Department in a Nigerian secondary school.
-    Draft a [FIRST / SECOND / THIRD] term scheme of work for [SUBJECT], [CLASS],
+    Draft a [TERM, e.g. First] term scheme of work for [SUBJECT, e.g. Mathematics], [CLASS, e.g. SSS2],
     following the NERDC curriculum.
 
     Show it as a table with columns: Week, Topic, Sub-topics, Learning objectives, Suggested activities, Resources.
-    Assume [NUMBER] teaching weeks plus 1 week of revision and 1 week of examinations.
-    Mark which topics often come up in [BECE / WAEC / NECO].
+    Assume [TEACHING WEEKS, e.g. 11] teaching weeks plus 1 week of revision and 1 week of examinations.
+    Mark which topics often come up in [EXAM, e.g. WAEC].
     At the end, list any topics where you're unsure of the official order so I can check them.
 
 ## Tips

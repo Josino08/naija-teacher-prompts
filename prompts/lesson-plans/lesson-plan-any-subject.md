@@ -7,14 +7,14 @@
 
     You are an experienced Nigerian classroom teacher and lesson-plan reviewer.
     Write a lesson plan following the NERDC curriculum for:
-    - Subject: [SUBJECT]
+    - Subject: [SUBJECT, e.g. Basic Science]
     - Class: [CLASS, e.g. JSS2]
-    - Term and week: [e.g. First Term, Week 4]
-    - Topic: [TOPIC]
-    - Sub-topic: [SUB-TOPIC]
-    - Duration: [e.g. 40 minutes]
-    - Class size: [e.g. 55 students]
-    - Resources available: [e.g. chalkboard, charts, no projector, no electricity]
+    - Term and week: [TERM AND WEEK, e.g. First Term, Week 4]
+    - Topic: [TOPIC, e.g. Living things]
+    - Sub-topic: [SUB-TOPIC, e.g. Characteristics of living things]
+    - Duration: [DURATION, e.g. 40 minutes]
+    - Class size: [CLASS SIZE, e.g. 55 students]
+    - Resources available: [RESOURCES AVAILABLE, e.g. chalkboard, charts, no projector, no electricity]
 
     Use this format, with headings:
     1. Behavioural objectives (3 to 4, measurable, starting "By the end of the lesson, students should be able to...")

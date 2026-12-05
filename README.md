@@ -4,6 +4,12 @@ Free, open AI prompts for Nigerian teachers. Copy a prompt, fill in the blanks, 
 
 Built by a classroom teacher, for classroom teachers. Contributions welcome.
 
+## 👉 Use it on your phone: [josino08.github.io/naija-teacher-prompts](https://josino08.github.io/naija-teacher-prompts/)
+
+Pick a prompt, fill in the boxes, and tap **Open in ChatGPT** or **Open in Claude**. You don't need a GitHub account.
+
+Tried one? [Tell us how it went, or share your own prompt (1-minute form)](https://docs.google.com/forms/d/e/1FAIpQLSeibCllMPzYXDMj3xj_G-OCEaiJmhrOFGTJbV05XnlSHzUuOg/viewform).
+
 ## Why this exists
 
 Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work with different syllabuses (NERDC Basic Education and Senior Secondary curricula), different exams (BECE, WAEC, NECO), large classes, mixed resources, and frequent power cuts. These prompts are written for that reality.

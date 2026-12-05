@@ -8,7 +8,7 @@
     You are a Nigerian Computer Studies teacher. Write a 40-minute SSS1 lesson plan following the
     NERDC Computer Studies curriculum on the topic: [TOPIC, e.g. Data and Information].
 
-    The school has [NUMBER] working computers for [NUMBER] students [or: no working computers].
+    Computer access: [COMPUTER ACCESS, e.g. 10 working computers for 60 students, or no working computers].
     Include:
     - 3 measurable behavioural objectives
     - An "unplugged" activity that teaches the idea without a computer

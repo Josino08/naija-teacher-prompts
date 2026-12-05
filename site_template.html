@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naija Teacher Prompts: free AI prompts for Nigerian teachers</title>
+<meta name="description" content="Free AI prompts for Nigerian teachers: lesson plans, schemes of work, WAEC/NECO/BECE-style questions. Fill the blanks, tap a button, done.">
+<meta property="og:title" content="Naija Teacher Prompts">
+<meta property="og:description" content="Free AI prompts for lesson plans, schemes of work and WAEC/BECE questions. Built for Nigerian classrooms.">
+<style>
+:root{--g:#0b6e4f;--gl:#e7f4ee;--ink:#1c2321;--mut:#5b6663;--bd:#d9e2df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f7faf9;line-height:1.5}
+header{background:var(--g);color:#fff;padding:28px 18px 22px}header h1{margin:0 0 6px;font-size:1.6rem}header p{margin:0;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.steps span{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:.9rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}.tabs button{flex:none;border:1px solid var(--bd);background:#fff;border-radius:20px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:1.1rem;margin:0 0 4px}.card .cat{color:var(--mut);font-size:.85rem}
+.open{margin-top:10px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--gl);color:var(--g);font-weight:600;font-size:1rem;cursor:pointer}
+.form{display:none;margin-top:12px}.form.show{display:block}
+label{display:block;font-size:.9rem;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;font-family:inherit;padding:11px;border:1px solid var(--bd);border-radius:9px;font-size:1rem}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btns a,.btns button{display:block;text-align:center;padding:12px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--g);color:#fff}.b2{background:#fff;color:var(--g);border:1px solid var(--g)!important}
+details{margin-top:10px;font-size:.9rem;color:var(--mut)}pre{white-space:pre-wrap;background:#f3f6f5;padding:10px;border-radius:8px;font-size:.85rem}
+.tip{font-size:.85rem;color:var(--mut);margin-top:10px}
+.note{background:#fff8e6;border:1px solid #f1dfa8;border-radius:12px;padding:12px;font-size:.9rem;margin:6px 0 14px}
+.share{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;text-align:center}
+.share a{display:inline-block;margin:6px;padding:11px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.wa{background:#25d366;color:#fff}.fb{background:var(--g);color:#fff}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:24px 16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c2321;color:#fff;padding:10px 16px;border-radius:20px;display:none}
+</style></head><body>
+<header><h1>Naija Teacher Prompts</h1>
+<p>Free AI prompts for lesson plans, schemes of work and exam questions, built for Nigerian classrooms (NERDC, WAEC, NECO, BECE).</p>
+<div class="steps"><span>1. Pick a prompt</span><span>2. Fill the blanks</span><span>3. Tap Open in AI</span></div></header>
+<main>
+<div class="note">Always check what the AI writes against your scheme and the official syllabus before teaching. Never type students' names.</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+<div class="share">
+<p><b>Did it help?</b> Tell us in 1 minute, or share a prompt that works for your subject.</p>
+<a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSeibCllMPzYXDMj3xj_G-OCEaiJmhrOFGTJbV05XnlSHzUuOg/viewform" target="_blank" rel="noopener">Give feedback / share a prompt</a>
+<a class="wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+</div>
+</main>
+<footer>Made by Joseph Gabriel Nkereuwem, Computer Science teacher · Free to use (CC BY 4.0) · <a href="https://github.com/Josino08/naija-teacher-prompts">Open source on GitHub</a></footer>
+<div class="toast" id="toast">Copied</div>
+<script>
+const P=__DATA__;
+const cats=["All",...new Set(P.map(p=>p.cat))];let cur="All";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function blanks(t){const m=[...t.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]);return [...new Set(m)]}
+function niceLabel(b){const k=b.indexOf(",");let l=k<0?b:b.slice(0,k),h=k<0?"":b.slice(k+1).trim();l=l.charAt(0)+l.slice(1).toLowerCase();return [l,h]}
+function fill(p,card){let t=p.prompt;card.querySelectorAll("input,textarea").forEach(i=>{const v=i.value.trim();t=t.split("["+i.dataset.b+"]").join(v||"["+i.dataset.b+"]")});return t}
+function toast(m){const e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",1800)}
+function render(){
+ document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="${c==cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;render()});
+ const L=document.getElementById("list");L.innerHTML="";
+ P.filter(p=>cur=="All"||p.cat==cur).forEach(p=>{
+  const c=document.createElement("div");c.className="card";
+  const f=blanks(p.prompt).map(b=>{const [l,h]=niceLabel(b);return /lesson plan/i.test(l)?`<label>${esc(l)}</label><textarea data-b="${esc(b)}" rows="6" placeholder="${esc(h)}"></textarea>`:`<label>${esc(l)}</label><input data-b="${esc(b)}" placeholder="${esc(h)}">`}).join("");
+  c.innerHTML=`<div class="cat">${esc(p.cat)}</div><h2>${esc(p.title)}</h2>
+  <button class="open">Use this prompt</button>
+  <div class="form">${f}
+   <div class="btns"><a class="b1" data-ai="chatgpt" href="#">Open in ChatGPT</a><a class="b1" data-ai="claude" href="#">Open in Claude</a>
+   <button class="b2" data-copy>Copy prompt</button><a class="b2" data-ai="wa" href="#">Send to Meta AI / WhatsApp</a></div>
+   <div class="tip">For Gemini or Meta AI, tap Copy prompt and paste it in.</div>
+   ${p.tips.length?`<div class="tip"><b>Tips:</b> ${p.tips.map(esc).join(" ")}</div>`:""}
+   <details><summary>See the full prompt</summary><pre>${esc(p.prompt)}</pre></details></div>`;
+  c.querySelector(".open").onclick=()=>{c.querySelector(".form").classList.toggle("show")};
+  c.querySelector("[data-copy]").onclick=async()=>{const t=fill(p,c);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copied. Paste it into your AI app")};
+  c.querySelectorAll("[data-ai]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=encodeURIComponent(fill(p,c));
+   const u={chatgpt:"https://chatgpt.com/?q="+t,claude:"https://claude.ai/new?q="+t,wa:"https://wa.me/?text="+t}[a.dataset.ai];window.open(u,"_blank")});
+  L.appendChild(c)})}
+render();
+document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("Free AI prompts for Nigerian teachers: lesson plans, schemes of work, WAEC/BECE questions. Fill the blanks, tap a button, done: "+location.href);
+</script></body></html>

@@ -2,6 +2,10 @@
 
 Thank you for helping other teachers. Every prompt you add saves someone hours.
 
+## Easiest way: the form
+
+Not on GitHub? Use the [1-minute form](https://docs.google.com/forms/d/e/1FAIpQLSeibCllMPzYXDMj3xj_G-OCEaiJmhrOFGTJbV05XnlSHzUuOg/viewform) to give feedback or paste a new prompt. The maintainer will add it and credit you.
+
 ## Ways to help
 
 - **Add a prompt** for a subject, class or task that isn't covered.
@@ -24,6 +28,8 @@ Thank you for helping other teachers. Every prompt you add saves someone hours.
 **Subject:** [Subject]  **Class:** [JSS1–SSS3 or Primary 1–6]  **Exam link:** [BECE / WAEC / NECO / none]
 **Tested with:** [AI tool and date]
 
+Write blanks as `[LABEL, e.g. example]`. The website turns each one into a box for teachers to fill in.
+
 ## Prompt
 
     [Your prompt here, with [BRACKETED] blanks for teachers to fill in]
@@ -39,3 +45,7 @@ Thank you for helping other teachers. Every prompt you add saves someone hours.
 - Never paste real students' names, photos or personal details into a prompt or example.
 - Don't copy past exam questions word for word; write questions *in the style of* the exam.
 - Be kind in reviews. We're all teachers here.
+
+## Website
+
+The website (`index.html`) is built from the prompt files. After adding a prompt, add its path to `order` in `build_site.py` and run `python3 build_site.py`. If you can't, just open the pull request and the maintainer will do it.
