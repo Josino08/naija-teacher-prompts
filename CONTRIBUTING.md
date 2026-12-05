@@ -8,7 +8,7 @@ Not on GitHub? Use the [1-minute form](https://docs.google.com/forms/d/e/1FAIpQL
 
 ## Ways to help
 
-- **Add a prompt** for a subject, class or task that isn't covered.
+- **Add a prompt** for a teaching task that isn't covered. Keep it open to any subject: let teachers type in their own subject and class.
 - **Improve a prompt** that gave you a poor result. Tell us what went wrong.
 - **Add an example**: run a prompt, check the output carefully, and share it in `examples/`.
 - **Translate** a prompt into Hausa, Igbo, Yoruba or Pidgin.

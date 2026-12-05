@@ -35,7 +35,7 @@ Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work
 
 Teachers of any subject are welcome. You don't need to know how to code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Wanted most: prompts for subjects not yet covered, prompts in Hausa, Igbo, Yoruba or Pidgin, and checked example outputs.
+Every prompt works for any subject and class: you type in your own. Wanted most: better general prompts, versions in Hausa, Igbo, Yoruba or Pidgin, and checked example outputs.
 
 ## Licence
 
