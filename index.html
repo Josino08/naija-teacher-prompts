@@ -39,7 +39,7 @@ input.bad{border-color:#b42318;background:#fff5f4}select{width:100%;padding:11px
 <p>Free AI prompts for lesson plans, schemes of work and exam questions, built for Nigerian classrooms (NERDC, WAEC, NECO, JAMB).</p>
 <div class="steps"><span>1. Pick a prompt</span><span>2. Fill the blanks</span><span>3. Tap Open in AI</span></div></header>
 <main>
-<div class="note">Pick your class, then type a subject exactly as it appears in the NERDC curriculum for that class. The page checks it and tells the AI which curriculum to follow. Always check what the AI writes against your scheme and the official syllabus before teaching. Never type students' names.</div>
+<div class="note">Pick your class, then choose the subject from the list (or type it exactly as it appears in the NERDC curriculum for that class). The page checks it and tells the AI which curriculum to follow. Always check what the AI writes against your scheme and the official syllabus before teaching. Never type students' names.</div>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 <div class="share">
@@ -301,7 +301,7 @@ function checkSubject(v,c,ver,pid){const L=subjectsFor(c,ver,pid);const n=norm(v
  const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the new revised curriculum":"the pre-2025 curriculum"}`;
  const near=L.filter(x=>lev(norm(x),n)<=Math.max(2,Math.floor(n.length/5)));if(!sug.length&&near.length===1)return{ok:false,msg:`"${v}" isn't ${where}. Did you mean "${near[0]}"?`,fix:near[0]};
  const STOP=["studies","study","education","science","sciences","language","and","the","of","basic","general"];const part=L.filter(x=>norm(x).includes(n)||n.split(" ").some(w=>w.length>3&&!STOP.includes(w)&&norm(x).split(" ").includes(w))).slice(0,4);
- return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:` Tap the box to see the ${c} subjects.`),list:L}}
+ return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:" Choose it from the subject list."),list:L}}
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 function blanks(t){return [...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]))]}
 function niceLabel(b){const k=b.indexOf(",");let l=k<0?b:b.slice(0,k),h=k<0?"":b.slice(k+1).trim();l=l.charAt(0)+l.slice(1).toLowerCase();return [l,h]}
@@ -318,7 +318,7 @@ function render(){
   const f=bl.map(b=>{const k=key(b),[l,h]=niceLabel(b);
    if(k==="CURRICULUM")return"";
    if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">New revised</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
-   if(k==="SUBJECT")return `<label>Subject</label><input data-b="${esc(b)}" data-k="SUBJECT" list="dl-${p.id}" placeholder="Choose your class first" autocomplete="off"><datalist id="dl-${p.id}"></datalist><div class="err" data-err></div>`;
+   if(k==="SUBJECT")return `<label>Subject</label><select data-k="SUBPICK" disabled><option value="">Choose your class first</option></select><input data-b="${esc(b)}" data-k="SUBJECT" placeholder="or type the subject" autocomplete="off" style="margin-top:6px"><div class="err" data-err></div>`;
    return /lesson plan/i.test(l)?`<label>${esc(l)}</label><textarea data-b="${esc(b)}" rows="6" placeholder="${esc(h)}"></textarea>`:`<label>${esc(l)}</label><input data-b="${esc(b)}" placeholder="${esc(h)}">`}).join("");
   c.innerHTML=`<div class="cat">${esc(p.cat)}</div><h2>${esc(p.title)}</h2>
   <button class="open">Use this prompt</button>
@@ -329,18 +329,18 @@ function render(){
    ${p.tips.length?`<div class="tip"><b>Tips:</b> ${p.tips.map(esc).join(" ")}</div>`:""}
    <details><summary>See the full prompt</summary><pre>${esc(p.prompt)}</pre></details></div>`;
   const q=s=>c.querySelector(s);
-  const clsEl=q('[data-k="CLASS"]'),subEl=q('[data-k="SUBJECT"]'),verEl=q('[data-k="VER"]'),errEl=q("[data-err]"),dl=q("datalist"),btns=q(".btns");
+  const clsEl=q('[data-k="CLASS"]'),subEl=q('[data-k="SUBJECT"]'),verEl=q('[data-k="VER"]'),errEl=q("[data-err]"),pick=q('[data-k="SUBPICK"]'),btns=q(".btns");
   const ver=()=>{const cl=clsEl&&clsEl.value;if(!cl)return"revised";const v=verEl?verEl.value:"auto";return v==="auto"?autoVersion(cl):v};
   function refresh(showErr){
    const cl=clsEl?clsEl.value:"";
    if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"new revised":"pre-2025, new one not yet published")+" for "+cl+")":""):""}
    if(!subEl){btns.classList.remove("off");return true}
-   if(!cl){subEl.placeholder="Choose your class first";dl.innerHTML="";errEl.textContent="Choose your class first.";errEl.classList.toggle("show",!!showErr);btns.classList.add("off");return false}
-   const L=subjectsFor(cl,ver(),p.id);dl.innerHTML=L.map(x=>`<option value="${esc(x)}">`).join("");subEl.placeholder="e.g. "+L[1];
+   if(!cl){pick.disabled=true;pick.innerHTML='<option value="">Choose your class first</option>';errEl.textContent="Choose your class first.";errEl.classList.toggle("show",!!showErr);btns.classList.add("off");return false}
+   const L=subjectsFor(cl,ver(),p.id);const sig=cl+"|"+ver();if(pick.dataset.sig!==sig){pick.dataset.sig=sig;pick.disabled=false;pick.innerHTML='<option value="">Choose subject</option>'+L.map(x=>`<option>${esc(x)}</option>`).join("")}pick.value=L.includes(subEl.value)?subEl.value:"";
    const r=checkSubject(subEl.value,cl,ver(),p.id);
    if(r.ok){subEl.value=r.name;subEl.classList.remove("bad");errEl.classList.remove("show");btns.classList.remove("off");return true}
    errEl.textContent=r.msg;const show=showErr||subEl.value.trim().length>0;errEl.classList.toggle("show",show);subEl.classList.toggle("bad",show&&!!subEl.value.trim());btns.classList.add("off");return false}
-  [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));
+  [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));if(pick)pick.addEventListener("change",()=>{subEl.value=pick.value;refresh(!!pick.value)});
   if(subEl){subEl.addEventListener("change",()=>refresh(true));subEl.addEventListener("blur",()=>refresh(true));subEl.addEventListener("input",()=>{const cl=clsEl.value;if(cl&&checkSubject(subEl.value,cl,ver(),p.id).ok)refresh(false);else{btns.classList.add("off");subEl.classList.remove("bad");errEl.classList.remove("show")}})}
   function fill(){let t=p.prompt;c.querySelectorAll("[data-b]").forEach(i=>{const v=i.value.trim();t=t.split("["+i.dataset.b+"]").join(v||"["+i.dataset.b+"]")});
    const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(curText(clsEl?clsEl.value:"",ver(),subEl?subEl.value:""));return t}
