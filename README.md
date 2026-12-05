@@ -12,7 +12,12 @@ Tried one? [Tell us how it went, or share your own prompt (1-minute form)](https
 
 ## Curriculum check
 
-The page asks for the class first, then accepts only subjects that exist for that class, using the NERDC approved subject list of 8 September 2025 ([source](https://www.nerdc.org.ng/Doc/NERDC-approved-subjects-notice.pdf)). The revised curriculum is rolled out one class at a time from 2025/26, starting with Primary 1, Primary 4, JSS1 and SS1, so the page picks the revised or pre-2025 list automatically for each class. Teachers can switch it if their state or school differs, and the chosen curriculum is written into the prompt. Subject lists live in `curriculum.js`.
+The page asks for the class first, then accepts only subjects that exist for that class.
+
+- **New revised curriculum:** subject lists and official PDFs come from NERDC's [new curriculum portal](https://nerdc.gov.ng/content_manager/new_curriculum_home.html) (checked 5 December 2026). NERDC has published it for Primary 1, 2, 4, 5, JSS1, JSS2, SSS1 and SSS2.
+- **Pre-2025 curriculum:** used for Primary 3, Primary 6, JSS3 and SSS3, which have no revised curriculum published yet.
+
+The page picks the right one for each class, and teachers can switch it if their school differs. The prompt names the curriculum and, where one exists, links the official NERDC document so the AI can follow its topics. Lists live in `curriculum.js`; update it when NERDC publishes more classes.
 
 ## Why this exists
 

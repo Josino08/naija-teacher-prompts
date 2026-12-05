@@ -57,17 +57,19 @@ const CLASSES=["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Prim
 const SSS_ONLY={"waec-style-questions":1,"jamb-style-questions":1};
 const cats=["All",...new Set(P.map(p=>p.cat))];let cur="All";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.replace(/\([^)]*\)/g," ").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 function level(c){if(/^Primary [123]$/.test(c))return"lower";if(/^Primary/.test(c))return"upper";if(/^JSS/.test(c))return"jss";return"sss"}
 function cycleIndex(c){const n=parseInt(c.replace(/\D/g,""),10);return /^Primary/.test(c)?(n-1)%3:n-1}
-function autoVersion(c){const d=new Date();const start=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return cycleIndex(c)<=start-2025?"revised":"old"}
-function subjectsFor(c,ver,pid){let L=CURRICULUM[ver][level(c)].slice();if(pid==="jamb-style-questions"){L=[...new Set([...CURRICULUM.revised.sss,...CURRICULUM.old.sss,"Use of English"])]}return L}
+function autoVersion(c){return REVISED[c]?"revised":"old"}
+function revisedFor(c){if(REVISED[c])return REVISED[c];const sib=Object.keys(REVISED).filter(k=>level(k)===level(c)).pop();return REVISED[sib]||{}}
+function subjectsFor(c,ver,pid){if(pid==="jamb-style-questions")return [...new Set([...Object.keys(REVISED.SSS2||{}),...Object.keys(REVISED.SSS1||{}),...OLD.sss,"Use of English"])];return ver==="revised"?Object.keys(revisedFor(c)):OLD[level(c)].slice()}
+function curText(c,ver,sub){if(ver!=="revised")return OLD_LABEL;const pdf=(revisedFor(c)[sub]||"");return `the new revised NERDC ${/^SSS/.test(c)?"Senior Secondary":"Basic Education"} Curriculum for ${sub}, ${c}`+(pdf?` (official document: ${pdf}. If you can open it, follow its topics, objectives and order)`:"")}
 function checkSubject(v,c,ver,pid){const L=subjectsFor(c,ver,pid);const n=norm(v);if(!n)return{ok:false,msg:"Type a subject."};
  const hit=L.find(x=>norm(x)===n);if(hit)return{ok:true,name:hit};
  let grp=ALIASES[n]||[];if(!grp.length)Object.values(ALIASES).forEach(g=>{if(g.some(x=>norm(x)===n))grp=grp.concat(g)});
  const sug=[...new Set(grp)].filter(x=>L.includes(x)&&norm(x)!==n);
  if(sug.length===1&&norm(sug[0])!==n)return{ok:false,msg:`"${v}" isn't the official name for ${c} in this curriculum. Use "${sug[0]}".`,fix:sug[0]};
- const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the revised 2025 curriculum":"the pre-2025 curriculum"}`;
+ const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the new revised curriculum":"the pre-2025 curriculum"}`;
  const near=L.filter(x=>lev(norm(x),n)<=Math.max(2,Math.floor(n.length/5)));if(!sug.length&&near.length===1)return{ok:false,msg:`"${v}" isn't ${where}. Did you mean "${near[0]}"?`,fix:near[0]};
  const STOP=["studies","study","education","science","sciences","language","and","the","of","basic","general"];const part=L.filter(x=>norm(x).includes(n)||n.split(" ").some(w=>w.length>3&&!STOP.includes(w)&&norm(x).split(" ").includes(w))).slice(0,4);
  return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:` Tap the box to see the ${c} subjects.`),list:L}}
@@ -86,7 +88,7 @@ function render(){
   const bl=blanks(p.prompt);const hasSub=bl.some(b=>key(b)==="SUBJECT"),hasCur=bl.some(b=>key(b)==="CURRICULUM");
   const f=bl.map(b=>{const k=key(b),[l,h]=niceLabel(b);
    if(k==="CURRICULUM")return"";
-   if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">Revised 2025</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
+   if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">New revised</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
    if(k==="SUBJECT")return `<label>Subject</label><input data-b="${esc(b)}" data-k="SUBJECT" list="dl-${p.id}" placeholder="Choose your class first" autocomplete="off"><datalist id="dl-${p.id}"></datalist><div class="err" data-err></div>`;
    return /lesson plan/i.test(l)?`<label>${esc(l)}</label><textarea data-b="${esc(b)}" rows="6" placeholder="${esc(h)}"></textarea>`:`<label>${esc(l)}</label><input data-b="${esc(b)}" placeholder="${esc(h)}">`}).join("");
   c.innerHTML=`<div class="cat">${esc(p.cat)}</div><h2>${esc(p.title)}</h2>
@@ -102,7 +104,7 @@ function render(){
   const ver=()=>{const cl=clsEl&&clsEl.value;if(!cl)return"revised";const v=verEl?verEl.value:"auto";return v==="auto"?autoVersion(cl):v};
   function refresh(showErr){
    const cl=clsEl?clsEl.value:"";
-   if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"revised 2025":"pre-2025")+" for "+cl+" this session)":""):""}
+   if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"new revised":"pre-2025, new one not yet published")+" for "+cl+")":""):""}
    if(!subEl){btns.classList.remove("off");return true}
    if(!cl){subEl.placeholder="Choose your class first";dl.innerHTML="";errEl.textContent="Choose your class first.";errEl.classList.toggle("show",!!showErr);btns.classList.add("off");return false}
    const L=subjectsFor(cl,ver(),p.id);dl.innerHTML=L.map(x=>`<option value="${esc(x)}">`).join("");subEl.placeholder="e.g. "+L[1];
@@ -112,7 +114,7 @@ function render(){
   [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));
   if(subEl){subEl.addEventListener("change",()=>refresh(true));subEl.addEventListener("blur",()=>refresh(true));subEl.addEventListener("input",()=>{const cl=clsEl.value;if(cl&&checkSubject(subEl.value,cl,ver(),p.id).ok)refresh(false);else{btns.classList.add("off");subEl.classList.remove("bad");errEl.classList.remove("show")}})}
   function fill(){let t=p.prompt;c.querySelectorAll("[data-b]").forEach(i=>{const v=i.value.trim();t=t.split("["+i.dataset.b+"]").join(v||"["+i.dataset.b+"]")});
-   const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(CURRICULUM[ver()].label);return t}
+   const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(curText(clsEl?clsEl.value:"",ver(),subEl?subEl.value:""));return t}
   function ready(){if(refresh(true))return true;(subEl&&clsEl.value?subEl:clsEl).focus();toast(errEl?errEl.textContent:"Fill in the class and subject");return false}
   q(".open").onclick=()=>{q(".form").classList.toggle("show")};
   q("[data-copy]").onclick=async()=>{if(!ready())return;const t=fill();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copied. Paste it into your AI app")};

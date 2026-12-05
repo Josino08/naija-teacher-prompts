@@ -53,25 +53,217 @@ input.bad{border-color:#b42318;background:#fff5f4}select{width:100%;padding:11px
 <script>
 const P=[{"id": "lesson-plan-any-subject", "cat": "Lesson plans", "title": "Daily Lesson Plan (any subject)", "prompt": "You are an experienced Nigerian classroom teacher and lesson-plan reviewer.\nWrite a lesson plan for:\n- Subject: [SUBJECT, e.g. Intermediate Science]\n- Class: [CLASS, e.g. JSS2]\n- Term and week: [TERM AND WEEK, e.g. First Term, Week 4]\n- Topic: [TOPIC, e.g. Living things]\n- Sub-topic: [SUB-TOPIC, e.g. Characteristics of living things]\n- Duration: [DURATION, e.g. 40 minutes]\n- Class size: [CLASS SIZE, e.g. 55 students]\n- Resources available: [RESOURCES AVAILABLE, e.g. chalkboard, charts, no projector, no electricity]\n\nUse this format, with headings:\n1. Behavioural objectives (3 to 4, measurable, starting \"By the end of the lesson, students should be able to...\")\n2. Entry behaviour / previous knowledge\n3. Instructional materials (only items listed above or easily found locally)\n4. Reference materials\n5. Set induction (introduction, 5 minutes, linked to everyday Nigerian life)\n6. Presentation in steps: Step, Teacher's activity, Students' activity, Learning point\n7. Evaluation (5 oral or written questions that check each objective)\n8. Summary / conclusion\n9. Assignment\n\nKeep language simple enough for the class level. Use Nigerian names, places and examples.\nCurriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.\nThe term, week and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.\nDon't add a curriculum-check or verification section. Only if something I entered clearly doesn't belong to this subject and class, say so in one short line at the very end.", "tips": ["Many schools call this \"lesson notes\". If yours wants a lesson note too, ask: \"Now write the full lesson note students will copy, in short paragraphs.\"", "If power is unreliable, keep \"no electricity\" in the resources line so the plan doesn't rely on a projector."]}, {"id": "practical-lesson-plan", "cat": "Lesson plans", "title": "Lesson Plan with a Hands-on Activity (any subject)", "prompt": "You are an experienced Nigerian teacher. Write a [DURATION, e.g. 40 minutes] lesson plan for\n[SUBJECT, e.g. Intermediate Science], [CLASS, e.g. JSS2], on the topic [TOPIC, e.g. Soil types].\n\nEquipment available: [EQUIPMENT, e.g. 10 working computers for 60 students, a few lab items, or nothing].\nInclude:\n- 3 measurable behavioural objectives\n- A hands-on activity that works even without the equipment (using local materials, cards, role play or the chalkboard)\n- A short practical for when the equipment is available\n- 5 evaluation questions in [EXAM, e.g. WAEC] objective style (A to D) with answers\n- One theory question with a marking guide\nUse the standard Nigerian lesson-plan headings.\nCurriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.\nThe term, week and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.\nDon't add a curriculum-check or verification section. Only if something I entered clearly doesn't belong to this subject and class, say so in one short line at the very end.", "tips": ["Low-cost activities (cards, role play, local materials, paper diagrams) work well in large classes."]}, {"id": "termly-scheme-of-work", "cat": "Schemes of work", "title": "Termly Scheme of Work", "prompt": "Act as a Head of Department in a Nigerian secondary school.\nDraft a [TERM, e.g. First] term scheme of work for [SUBJECT, e.g. Mathematics], [CLASS, e.g. SSS2].\nCurriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.\n\nShow it as a table with columns: Week, Topic, Sub-topics, Learning objectives, Suggested activities, Resources.\nAssume [TEACHING WEEKS, e.g. 11] teaching weeks plus 1 week of revision and 1 week of examinations.\nMark which topics often come up in [EXAM, e.g. WAEC].\nFollow the topic order of this curriculum for this class. Don't add a verification section; if you're unsure of the exact order, say so in one short line at the end.", "tips": ["Check the output against your state's approved scheme. States sometimes reorder topics."]}, {"id": "waec-style-questions", "cat": "Exam questions", "title": "WAEC/NECO-style Questions with Marking Guide", "prompt": "You are a WAEC examiner for [SUBJECT, e.g. Biology].\nWrite original questions on [TOPIC, e.g. Photosynthesis] for [CLASS, e.g. SSS2], in the style of WAEC/NECO but not copied from past papers:\n- [NUMBER OF OBJECTIVE QUESTIONS, e.g. 10] objective questions (options A to D), from easy to hard, with the answer key\n- [NUMBER OF THEORY QUESTIONS, e.g. 2] theory questions with sub-parts (a), (b), (c), and a marking guide showing marks per point\nState which skill each question tests (recall, understanding, application).\nAvoid trick questions. Use Nigerian contexts in word problems.\nBase the content on [CURRICULUM, e.g. the revised 2025 NERDC curriculum] and the current WAEC syllabus for this subject.\nDon't add a verification section.", "tips": ["Ask a follow-up for \"a second paper of the same difficulty\" to get a make-up test."]}, {"id": "jamb-style-questions", "cat": "Exam questions", "title": "JAMB (UTME)-style Practice Questions", "prompt": "You are an experienced JAMB UTME tutor. Using the current JAMB syllabus for [SUBJECT, e.g. Chemistry],\nwrite [NUMBER OF QUESTIONS, e.g. 20] original UTME-style multiple-choice questions on [TOPIC, e.g. Chemical equilibrium]\nfor [CLASS, e.g. SSS3] students. Write them in the style of the exam, not copied from past questions.\n\n- Give each question 4 options (A to D) with only one correct answer and believable wrong options\n- Mix the difficulty: about 30% easy, 50% medium, 20% hard\n- Keep each question short enough to answer in about 1 minute, as in the computer-based test\n- After all the questions, give the answer key with a one-line explanation for each\n- Name the JAMB syllabus topic or objective each question tests\n- Don't add a verification section; only if a question may be outside the syllabus, mark it with (check) after the question", "tips": ["For a timed mock, ask: \"Turn these into a 30-minute practice test with no answers, then give the answer key separately.\"", "Students can paste a wrong answer back into the AI and ask, \"Explain why my answer is wrong in simple steps.\""]}, {"id": "large-class-low-resource", "cat": "Adapting lessons", "title": "Adapt a Lesson for a Large, Low-resource Class", "prompt": "Here is my lesson plan: [YOUR LESSON PLAN, paste it here].\nI teach [CLASS SIZE, e.g. 70] students in one room with [RESOURCES AVAILABLE, e.g. one chalkboard, no textbooks for most students, no electricity].\nRewrite the activities so that:\n- Every student does something, not just watches\n- Group work fits groups of [GROUP SIZE, e.g. 6] students on fixed benches\n- Nothing needs printing or power\n- I can check understanding quickly (for example thumbs up, mini-whiteboards made from cardboard, exit questions)\nKeep the same objectives.", "tips": []}, {"id": "support-and-extension", "cat": "Adapting lessons", "title": "Support and Extension Tasks", "prompt": "For the topic [TOPIC, e.g. Fractions] in [SUBJECT, e.g. Mathematics], [CLASS, e.g. JSS1], write:\n- 3 support tasks for students who are struggling (simpler steps, worked examples, local examples)\n- 3 core tasks for most of the class\n- 3 extension tasks for fast learners (real-world problems, puzzles, link to the next topic)\nLabel each set and keep instructions short enough to write on the board.\nCurriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above. Don't add a verification section.", "tips": []}];
 // Nigerian curriculum subject lists used by the website to check subjects.
-// Revised list: NERDC "Special notice on the list of approved subjects", 8 September 2025
-// (https://www.nerdc.org.ng/Doc/NERDC-approved-subjects-notice.pdf). It is rolled out one class at a time,
-// starting with Primary 1, Primary 4, JSS1 and SS1 in 2025/26. Classes not yet reached still use the pre-2025 curriculum.
-const CURRICULUM = {
-  revised: {
-    label: "the revised 2025 NERDC curriculum (approved subject list of 8 September 2025)",
-    lower: ["English Studies","Mathematics","Hausa","Igbo","Yoruba","Basic Science","Physical and Health Education","Christian Religious Studies","Islamic Studies","Nigerian History","Social and Citizenship Studies","Cultural and Creative Arts","Arabic Language"],
-    upper: ["English Studies","Mathematics","Hausa","Igbo","Yoruba","Basic Science and Technology","Physical and Health Education","Basic Digital Literacy","Christian Religious Studies","Islamic Studies","Nigerian History","Social and Citizenship Studies","Cultural and Creative Arts","Pre-vocational Studies","French","Arabic Language"],
-    jss: ["English Studies","Mathematics","Hausa","Igbo","Yoruba","Intermediate Science","Physical and Health Education","Digital Technologies","Christian Religious Studies","Islamic Studies","Nigerian History","Social and Citizenship Studies","Cultural and Creative Arts","Solar Photovoltaic Installation and Maintenance","Fashion Design and Garment Making","Livestock Farming","Beauty and Cosmetology","Computer Hardware and GSM Repairs","Horticulture and Crop Production","Business Studies","French","Arabic Language"],
-    sss: ["English Language","General Mathematics","Citizenship and Heritage Studies","Digital Technologies","Solar Photovoltaic Installation and Maintenance","Fashion Design and Garment Making","Livestock Farming","Beauty and Cosmetology","Computer Hardware and GSM Repairs","Horticulture and Crop Production","Biology","Chemistry","Physics","Agriculture","Further Mathematics","Physical Education","Health Education","Foods and Nutrition","Geography","Technical Drawing","Nigerian History","Government","Christian Religious Studies","Islamic Studies","Hausa","Igbo","Yoruba","French","Arabic","Visual Arts","Music","Literature in English","Home Management","Catering Craft","Accounting","Commerce","Marketing","Economics"]
-  },
-  old: {
-    label: "the pre-2025 NERDC curriculum (9-Year Basic Education Curriculum and Senior Secondary Curriculum), which still applies to this class until the revised curriculum reaches it",
-    lower: ["English Studies","Mathematics","Nigerian Language","Hausa","Igbo","Yoruba","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts","Agriculture","Home Economics","History","French","Arabic Language"],
-    upper: ["English Studies","Mathematics","Nigerian Language","Hausa","Igbo","Yoruba","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts","Agriculture","Home Economics","Entrepreneurship","History","French","Arabic Language"],
-    jss: ["English Studies","Mathematics","Nigerian Language","Hausa","Igbo","Yoruba","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts","Agricultural Science","Agriculture","Home Economics","Business Studies","History","French","Arabic Language"],
-    sss: ["English Language","General Mathematics","Civic Education","Biology","Chemistry","Physics","Agricultural Science","Further Mathematics","Physical Education","Health Education","Foods and Nutrition","Geography","Technical Drawing","Computer Studies","Data Processing","History","Government","Christian Religious Studies","Islamic Studies","Hausa","Igbo","Yoruba","French","Arabic","Visual Arts","Music","Literature in English","Home Management","Catering Craft","Financial Accounting","Commerce","Marketing","Economics","Office Practice","Insurance","Book Keeping"]
-  }
+// REVISED: extracted from NERDC's New Revised Basic Education and Senior Secondary curriculum portal
+// (https://nerdc.gov.ng/content_manager/new_curriculum_home.html -> https://lmis.nerdcportals.com.ng), checked 5 December 2026.
+// Each subject maps to its official curriculum PDF ("" = listed by NERDC but no document published yet).
+// Classes missing here (Primary 3, Primary 6, JSS3, SSS3) have no revised curriculum published yet, so they use the pre-2025 lists in OLD.
+// When NERDC publishes a new class, add it to REVISED.
+const REVISED = {
+ "Primary 1": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/3.pdf",
+  "Igbo Language": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/4.pdf",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/5.pdf",
+  "Basic Science": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/6.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/7.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/8.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/9.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/10.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/11.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/12.pdf",
+  "Arabic Language": "https://lmis.nerdcportals.com.ng/pry_1/necurrdc/13.pdf"
+ },
+ "Primary 2": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/3.pdf",
+  "Igbo Language": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/4.pdf",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/5.pdf",
+  "Basic Science": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/6.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/7.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/8.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/9.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/10.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/11.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/pry_2/necurrdc/12.pdf",
+  "Arabic Language": ""
+ },
+ "Primary 4": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/3.pdf",
+  "Igbo Language": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/4.pdf",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/5.pdf",
+  "Basic Science and Technology": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/6.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/7.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/8.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/9.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/10.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/11.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/12.pdf",
+  "Arabic Language": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/13.pdf",
+  "Basic Digital Literacy": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/14.pdf",
+  "Pre-vocational Studies": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/15.pdf",
+  "French": "https://lmis.nerdcportals.com.ng/pry_4/necurrdc/16.pdf"
+ },
+ "Primary 5": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/3.pdf",
+  "Igbo Language": "",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/5.pdf",
+  "Basic Science and Technology": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/6.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/7.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/8.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/9.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/10.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/11.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/12.pdf",
+  "Arabic Language": "",
+  "Basic Digital Literacy": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/14.pdf",
+  "Pre-vocational Studies": "https://lmis.nerdcportals.com.ng/pry_5/necurrdc/15.pdf",
+  "French": ""
+ },
+ "JSS1": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/3.pdf",
+  "Igbo Language": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/4.pdf",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/5.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/6.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/7.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/8.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/9.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/10.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/11.pdf",
+  "Arabic Language": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/12.pdf",
+  "French": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/13.pdf",
+  "Intermediate Science": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/14.pdf",
+  "Digital Technologies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/15.pdf",
+  "Business Studies": "https://lmis.nerdcportals.com.ng/jss_1/necurrdc/16.pdf",
+  "Solar Photovoltaic Installation and Maintenance": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/1.pdf",
+  "Fashion Design and Garment Making": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/2.pdf",
+  "Livestock Farming": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/3.pdf",
+  "Beauty and Cosmetology": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/4.pdf",
+  "Computer Hardware and GSM Repairs": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/5.pdf",
+  "Horticulture and Crop Production": "https://lmis.nerdcportals.com.ng/j1_trades/necurrdc/6.pdf"
+ },
+ "JSS2": {
+  "English Studies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/1.pdf",
+  "Mathematics": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/2.pdf",
+  "Hausa Language": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/3.pdf",
+  "Igbo Language": "",
+  "Yoruba Language": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/5.pdf",
+  "Physical and Health Education": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/6.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/7.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/8.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/9.pdf",
+  "Social and Citizenship Studies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/10.pdf",
+  "Cultural and Creative Arts (CCA)": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/11.pdf",
+  "Arabic Language": "",
+  "French": "",
+  "Intermediate Science": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/14.pdf",
+  "Digital Technologies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/15.pdf",
+  "Business Studies": "https://lmis.nerdcportals.com.ng/jss_2/necurrdc/16.pdf",
+  "Solar Photovoltaic Installation and Maintenance": "https://lmis.nerdcportals.com.ng/j2_trades/necurrdc/1.pdf",
+  "Fashion Design and Garment Making": "https://lmis.nerdcportals.com.ng/j2_trades/necurrdc/2.pdf",
+  "Livestock Farming": "https://lmis.nerdcportals.com.ng/j2_trades/necurrdc/3.pdf",
+  "Beauty and Cosmetology": "https://lmis.nerdcportals.com.ng/j2_trades/necurrdc/4.pdf",
+  "Computer Hardware and GSM Repairs": "",
+  "Horticulture and Crop Production": "https://lmis.nerdcportals.com.ng/j2_trades/necurrdc/6.pdf"
+ },
+ "SSS1": {
+  "English Language": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/1.pdf",
+  "General Mathematics": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/2.pdf",
+  "Citizenship and Heritage Studies": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/3.pdf",
+  "Digital Technologies": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/4.pdf",
+  "Further Mathematics": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/5.pdf",
+  "Biology": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/6.pdf",
+  "Chemistry": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/7.pdf",
+  "Physics": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/8.pdf",
+  "Agriculture Science": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/9.pdf",
+  "Physical Education": "",
+  "Health Education": "",
+  "Food & Nutrition": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/12.pdf",
+  "Geography": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/13.pdf",
+  "Technical Drawing": "",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/15.pdf",
+  "Government": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/16.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/17.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/18.pdf",
+  "Hausa Language": "",
+  "Igbo Language": "",
+  "Yoruba Language": "",
+  "French": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/22.pdf",
+  "Arabic": "",
+  "Visual Arts": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/24.pdf",
+  "Music": "",
+  "Literature-in-English": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/26.pdf",
+  "Home Management": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/27.pdf",
+  "Catering Craft": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/28.pdf",
+  "Financial Accounting": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/29.pdf",
+  "Commerce": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/30.pdf",
+  "Marketing": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/31.pdf",
+  "Economics": "https://lmis.nerdcportals.com.ng/sss_1/necurrdc/32.pdf",
+  "Solar Photovoltaic Installation and Maintenance": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/1.pdf",
+  "Fashion Design and Garment Making": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/2.pdf",
+  "Livestock Farming": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/3.pdf",
+  "Beauty and Cosmetology": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/4.pdf",
+  "Computer Hardware and GSM Repairs": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/5.pdf",
+  "Crop Production and Horticulture": "https://lmis.nerdcportals.com.ng/s1_trades/necurrdc/6.pdf"
+ },
+ "SSS2": {
+  "English Language": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/1.pdf",
+  "General Mathematics": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/2.pdf",
+  "Citizenship and Heritage Studies": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/3.pdf",
+  "Digital Technologies": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/4.pdf",
+  "Further Mathematics": "",
+  "Biology": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/6.pdf",
+  "Chemistry": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/7.pdf",
+  "Physics": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/8.pdf",
+  "Agriculture Science": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/9.pdf",
+  "Physical Education": "",
+  "Health Education": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/11.pdf",
+  "Food & Nutrition": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/12.pdf",
+  "Geography": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/13.pdf",
+  "Technical Drawing": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/14.pdf",
+  "Nigerian History": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/15.pdf",
+  "Government": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/16.pdf",
+  "Christian Religious Studies": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/17.pdf",
+  "Islamic Studies": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/18.pdf",
+  "Hausa Language": "",
+  "Igbo Language": "",
+  "Yoruba Language": "",
+  "French": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/22.pdf",
+  "Arabic": "",
+  "Visual Arts": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/24.pdf",
+  "Music": "",
+  "Literature-in-English": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/26.pdf",
+  "Home Management": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/27.pdf",
+  "Catering Craft": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/28.pdf",
+  "Financial Accounting": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/29.pdf",
+  "Commerce": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/30.pdf",
+  "Marketing": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/31.pdf",
+  "Economics": "https://lmis.nerdcportals.com.ng/sss_2/necurrdc/32.pdf",
+  "Solar Photovoltaic Installation and Maintenance": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/1.pdf",
+  "Fashion Design and Garment Making": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/2.pdf",
+  "Livestock Farming": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/3.pdf",
+  "Beauty and Cosmetology": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/4.pdf",
+  "Computer Hardware and GSM Repairs": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/5.pdf",
+  "Crop Production and Horticulture": "https://lmis.nerdcportals.com.ng/s2_trades/necurrdc/6.pdf"
+ }
 };
+const OLD_LABEL = "the pre-2025 NERDC curriculum (9-Year Basic Education Curriculum and Senior Secondary Curriculum), because NERDC has not yet published the revised curriculum for this class";
+const OLD = {
+
+    label: "the pre-2025 NERDC curriculum (9-Year Basic Education Curriculum and Senior Secondary Curriculum), which still applies to this class until the revised curriculum reaches it",
+    lower: ["English Studies","Mathematics","Nigerian Language","Hausa Language","Igbo Language","Yoruba Language","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts (CCA)","Agriculture","Home Economics","History","French","Arabic Language"],
+    upper: ["English Studies","Mathematics","Nigerian Language","Hausa Language","Igbo Language","Yoruba Language","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts (CCA)","Agriculture","Home Economics","Entrepreneurship","History","French","Arabic Language"],
+    jss: ["English Studies","Mathematics","Nigerian Language","Hausa Language","Igbo Language","Yoruba Language","Basic Science","Basic Technology","Physical and Health Education","Computer Studies","Christian Religious Studies","Islamic Studies","Social Studies","Civic Education","Security Education","Cultural and Creative Arts (CCA)","Agricultural Science","Agriculture","Home Economics","Business Studies","History","French","Arabic Language"],
+    sss: ["English Language","General Mathematics","Civic Education","Biology","Chemistry","Physics","Agricultural Science","Further Mathematics","Physical Education","Health Education","Foods and Nutrition","Geography","Technical Drawing","Computer Studies","Data Processing","History","Government","Christian Religious Studies","Islamic Studies","Hausa Language","Igbo Language","Yoruba Language","French","Arabic","Visual Arts","Music","Literature in English","Home Management","Catering Craft","Financial Accounting","Commerce","Marketing","Economics","Office Practice","Insurance","Book Keeping"]
+  };
+
 // Common names teachers type, mapped to the official names they may mean.
 const ALIASES = {
   "english":["English Studies","English Language"],"english language":["English Studies","English Language"],"english studies":["English Studies","English Language"],
@@ -80,31 +272,33 @@ const ALIASES = {
   "computer studies":["Computer Studies","Digital Technologies","Basic Digital Literacy"],"computer science":["Computer Studies","Digital Technologies","Basic Digital Literacy"],"computer":["Computer Studies","Digital Technologies","Basic Digital Literacy"],"ict":["Computer Studies","Digital Technologies","Basic Digital Literacy"],"information technology":["Computer Studies","Digital Technologies","Basic Digital Literacy"],"data processing":["Data Processing","Digital Technologies"],"digital literacy":["Basic Digital Literacy","Digital Technologies"],
   "civic education":["Civic Education","Social and Citizenship Studies","Citizenship and Heritage Studies"],"civics":["Civic Education","Social and Citizenship Studies","Citizenship and Heritage Studies"],"social studies":["Social Studies","Social and Citizenship Studies","Citizenship and Heritage Studies"],"security education":["Security Education","Social and Citizenship Studies"],
   "history":["History","Nigerian History"],"nigerian history":["Nigerian History","History"],
-  "agric":["Agriculture","Agricultural Science","Horticulture and Crop Production","Livestock Farming"],"agriculture":["Agriculture","Agricultural Science","Horticulture and Crop Production","Livestock Farming"],"agricultural science":["Agricultural Science","Agriculture","Horticulture and Crop Production","Livestock Farming"],
-  "home economics":["Home Economics","Home Management","Foods and Nutrition"],"food and nutrition":["Foods and Nutrition"],
+  "agric":["Agriculture Science","Agriculture","Agricultural Science","Horticulture and Crop Production","Livestock Farming"],"agriculture":["Agriculture Science","Agriculture","Agricultural Science","Horticulture and Crop Production","Livestock Farming"],"agricultural science":["Agriculture Science","Agricultural Science","Agriculture","Horticulture and Crop Production","Livestock Farming"],
+  "home economics":["Home Economics","Home Management","Foods and Nutrition"],"food and nutrition":["Food & Nutrition","Foods and Nutrition"],
   "crs":["Christian Religious Studies"],"crk":["Christian Religious Studies"],"christian religious knowledge":["Christian Religious Studies"],"irs":["Islamic Studies"],"irk":["Islamic Studies"],"islamic religious studies":["Islamic Studies"],
   "phe":["Physical and Health Education","Physical Education","Health Education"],"pe":["Physical and Health Education","Physical Education"],"physical education":["Physical and Health Education","Physical Education"],"health education":["Physical and Health Education","Health Education"],
   "cca":["Cultural and Creative Arts"],"creative arts":["Cultural and Creative Arts"],"fine art":["Visual Arts","Cultural and Creative Arts"],"fine arts":["Visual Arts","Cultural and Creative Arts"],"music":["Music","Cultural and Creative Arts"],
-  "accounting":["Accounting","Financial Accounting"],"financial accounting":["Financial Accounting","Accounting"],"literature":["Literature in English"],"lit":["Literature in English"],
-  "arabic":["Arabic Language","Arabic"],"nigerian language":["Nigerian Language","Hausa","Igbo","Yoruba"],"vocational studies":["Pre-vocational Studies"],"prevocational studies":["Pre-vocational Studies"],
-  "solar":["Solar Photovoltaic Installation and Maintenance"],"gsm repairs":["Computer Hardware and GSM Repairs"],"fashion design":["Fashion Design and Garment Making"],"cosmetology":["Beauty and Cosmetology"],"use of english":["Use of English"],"government":["Government"],"technical drawing":["Technical Drawing"]
+  "accounting":["Financial Accounting","Accounting"],"financial accounting":["Financial Accounting","Accounting"],"literature":["Literature-in-English","Literature in English"],"lit":["Literature-in-English","Literature in English"],
+  "arabic":["Arabic Language","Arabic"],"nigerian language":["Nigerian Language","Hausa Language","Igbo Language","Yoruba Language"],"vocational studies":["Pre-vocational Studies"],"prevocational studies":["Pre-vocational Studies"],
+  "solar":["Solar Photovoltaic Installation and Maintenance"],"gsm repairs":["Computer Hardware and GSM Repairs"],"fashion design":["Fashion Design and Garment Making"],"cosmetology":["Beauty and Cosmetology"],"use of english":["Use of English"],"hausa":["Hausa Language"],"igbo":["Igbo Language"],"yoruba":["Yoruba Language"],"agriculture science":["Agriculture Science","Agricultural Science","Agriculture"],"crop production and horticulture":["Crop Production and Horticulture","Horticulture and Crop Production"],"horticulture and crop production":["Horticulture and Crop Production","Crop Production and Horticulture"],"foods and nutrition":["Food & Nutrition","Foods and Nutrition"],"government":["Government"],"technical drawing":["Technical Drawing"]
 };
 
 const CLASSES=["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS1","JSS2","JSS3","SSS1","SSS2","SSS3"];
 const SSS_ONLY={"waec-style-questions":1,"jamb-style-questions":1};
 const cats=["All",...new Set(P.map(p=>p.cat))];let cur="All";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.replace(/\([^)]*\)/g," ").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 function level(c){if(/^Primary [123]$/.test(c))return"lower";if(/^Primary/.test(c))return"upper";if(/^JSS/.test(c))return"jss";return"sss"}
 function cycleIndex(c){const n=parseInt(c.replace(/\D/g,""),10);return /^Primary/.test(c)?(n-1)%3:n-1}
-function autoVersion(c){const d=new Date();const start=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return cycleIndex(c)<=start-2025?"revised":"old"}
-function subjectsFor(c,ver,pid){let L=CURRICULUM[ver][level(c)].slice();if(pid==="jamb-style-questions"){L=[...new Set([...CURRICULUM.revised.sss,...CURRICULUM.old.sss,"Use of English"])]}return L}
+function autoVersion(c){return REVISED[c]?"revised":"old"}
+function revisedFor(c){if(REVISED[c])return REVISED[c];const sib=Object.keys(REVISED).filter(k=>level(k)===level(c)).pop();return REVISED[sib]||{}}
+function subjectsFor(c,ver,pid){if(pid==="jamb-style-questions")return [...new Set([...Object.keys(REVISED.SSS2||{}),...Object.keys(REVISED.SSS1||{}),...OLD.sss,"Use of English"])];return ver==="revised"?Object.keys(revisedFor(c)):OLD[level(c)].slice()}
+function curText(c,ver,sub){if(ver!=="revised")return OLD_LABEL;const pdf=(revisedFor(c)[sub]||"");return `the new revised NERDC ${/^SSS/.test(c)?"Senior Secondary":"Basic Education"} Curriculum for ${sub}, ${c}`+(pdf?` (official document: ${pdf}. If you can open it, follow its topics, objectives and order)`:"")}
 function checkSubject(v,c,ver,pid){const L=subjectsFor(c,ver,pid);const n=norm(v);if(!n)return{ok:false,msg:"Type a subject."};
  const hit=L.find(x=>norm(x)===n);if(hit)return{ok:true,name:hit};
  let grp=ALIASES[n]||[];if(!grp.length)Object.values(ALIASES).forEach(g=>{if(g.some(x=>norm(x)===n))grp=grp.concat(g)});
  const sug=[...new Set(grp)].filter(x=>L.includes(x)&&norm(x)!==n);
  if(sug.length===1&&norm(sug[0])!==n)return{ok:false,msg:`"${v}" isn't the official name for ${c} in this curriculum. Use "${sug[0]}".`,fix:sug[0]};
- const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the revised 2025 curriculum":"the pre-2025 curriculum"}`;
+ const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the new revised curriculum":"the pre-2025 curriculum"}`;
  const near=L.filter(x=>lev(norm(x),n)<=Math.max(2,Math.floor(n.length/5)));if(!sug.length&&near.length===1)return{ok:false,msg:`"${v}" isn't ${where}. Did you mean "${near[0]}"?`,fix:near[0]};
  const STOP=["studies","study","education","science","sciences","language","and","the","of","basic","general"];const part=L.filter(x=>norm(x).includes(n)||n.split(" ").some(w=>w.length>3&&!STOP.includes(w)&&norm(x).split(" ").includes(w))).slice(0,4);
  return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:` Tap the box to see the ${c} subjects.`),list:L}}
@@ -123,7 +317,7 @@ function render(){
   const bl=blanks(p.prompt);const hasSub=bl.some(b=>key(b)==="SUBJECT"),hasCur=bl.some(b=>key(b)==="CURRICULUM");
   const f=bl.map(b=>{const k=key(b),[l,h]=niceLabel(b);
    if(k==="CURRICULUM")return"";
-   if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">Revised 2025</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
+   if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">New revised</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
    if(k==="SUBJECT")return `<label>Subject</label><input data-b="${esc(b)}" data-k="SUBJECT" list="dl-${p.id}" placeholder="Choose your class first" autocomplete="off"><datalist id="dl-${p.id}"></datalist><div class="err" data-err></div>`;
    return /lesson plan/i.test(l)?`<label>${esc(l)}</label><textarea data-b="${esc(b)}" rows="6" placeholder="${esc(h)}"></textarea>`:`<label>${esc(l)}</label><input data-b="${esc(b)}" placeholder="${esc(h)}">`}).join("");
   c.innerHTML=`<div class="cat">${esc(p.cat)}</div><h2>${esc(p.title)}</h2>
@@ -139,7 +333,7 @@ function render(){
   const ver=()=>{const cl=clsEl&&clsEl.value;if(!cl)return"revised";const v=verEl?verEl.value:"auto";return v==="auto"?autoVersion(cl):v};
   function refresh(showErr){
    const cl=clsEl?clsEl.value:"";
-   if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"revised 2025":"pre-2025")+" for "+cl+" this session)":""):""}
+   if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"new revised":"pre-2025, new one not yet published")+" for "+cl+")":""):""}
    if(!subEl){btns.classList.remove("off");return true}
    if(!cl){subEl.placeholder="Choose your class first";dl.innerHTML="";errEl.textContent="Choose your class first.";errEl.classList.toggle("show",!!showErr);btns.classList.add("off");return false}
    const L=subjectsFor(cl,ver(),p.id);dl.innerHTML=L.map(x=>`<option value="${esc(x)}">`).join("");subEl.placeholder="e.g. "+L[1];
@@ -149,7 +343,7 @@ function render(){
   [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));
   if(subEl){subEl.addEventListener("change",()=>refresh(true));subEl.addEventListener("blur",()=>refresh(true));subEl.addEventListener("input",()=>{const cl=clsEl.value;if(cl&&checkSubject(subEl.value,cl,ver(),p.id).ok)refresh(false);else{btns.classList.add("off");subEl.classList.remove("bad");errEl.classList.remove("show")}})}
   function fill(){let t=p.prompt;c.querySelectorAll("[data-b]").forEach(i=>{const v=i.value.trim();t=t.split("["+i.dataset.b+"]").join(v||"["+i.dataset.b+"]")});
-   const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(CURRICULUM[ver()].label);return t}
+   const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(curText(clsEl?clsEl.value:"",ver(),subEl?subEl.value:""));return t}
   function ready(){if(refresh(true))return true;(subEl&&clsEl.value?subEl:clsEl).focus();toast(errEl?errEl.textContent:"Fill in the class and subject");return false}
   q(".open").onclick=()=>{q(".form").classList.toggle("show")};
   q("[data-copy]").onclick=async()=>{if(!ready())return;const t=fill();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copied. Paste it into your AI app")};
