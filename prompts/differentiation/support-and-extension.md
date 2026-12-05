@@ -1,0 +1,12 @@
+# Support and Extension Tasks
+
+**Subject:** Any  **Class:** Any  **Exam link:** none
+**Tested with:** not yet, add your result in an Issue
+
+## Prompt
+
+    For the topic [TOPIC] in [SUBJECT], [CLASS], write:
+    - 3 support tasks for students who are struggling (simpler steps, worked examples, local examples)
+    - 3 core tasks for most of the class
+    - 3 extension tasks for fast learners (real-world problems, puzzles, link to the next topic)
+    Label each set and keep instructions short enough to write on the board.
