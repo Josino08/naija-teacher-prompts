@@ -1,6 +1,6 @@
 """Rebuild index.html from the prompt files. Run: python3 build_site.py"""
 import json
-order=["lesson-plans/lesson-plan-any-subject.md","lesson-plans/practical-lesson-plan.md","schemes-of-work/termly-scheme-of-work.md","assessment/waec-style-questions.md","assessment/bece-style-questions.md","differentiation/large-class-low-resource.md","differentiation/support-and-extension.md"]
+order=["lesson-plans/lesson-plan-any-subject.md","lesson-plans/practical-lesson-plan.md","schemes-of-work/termly-scheme-of-work.md","assessment/waec-style-questions.md","assessment/jamb-style-questions.md","differentiation/large-class-low-resource.md","differentiation/support-and-extension.md"]
 cats={"lesson-plans":"Lesson plans","schemes-of-work":"Schemes of work","assessment":"Exam questions","differentiation":"Adapting lessons"}
 P=[]
 for f in order:

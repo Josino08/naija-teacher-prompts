@@ -1,6 +1,6 @@
 # Lesson Plan with a Hands-on Activity (any subject)
 
-**Subject:** Any  **Class:** Any  **Exam link:** BECE / WAEC / NECO
+**Subject:** Any  **Class:** Any  **Exam link:** WAEC / NECO / JAMB
 **Tested with:** not yet, add your result in an Issue
 
 ## Prompt

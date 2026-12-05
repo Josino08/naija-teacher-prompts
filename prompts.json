@@ -37,11 +37,14 @@
   ]
  },
  {
-  "id": "bece-style-questions",
+  "id": "jamb-style-questions",
   "cat": "Exam questions",
-  "title": "BECE-style Questions (JSS3)",
-  "prompt": "Write [NUMBER OF OBJECTIVE QUESTIONS, e.g. 15] original BECE-style objective questions (A to D) on [TOPIC, e.g. Simple machines] in [SUBJECT, e.g. Basic Technology] for [CLASS, e.g. JSS3],\nfollowing the NERDC Basic Education curriculum. Add the answer key and a one-line reason for each answer.\nThen write [NUMBER OF SHORT-ANSWER QUESTIONS, e.g. 2] short-answer questions with a simple marking scheme.\nKeep the reading level suitable for 12 to 14 year olds.",
-  "tips": []
+  "title": "JAMB (UTME)-style Practice Questions",
+  "prompt": "You are an experienced JAMB UTME tutor. Using the current JAMB syllabus for [SUBJECT, e.g. Chemistry],\nwrite [NUMBER OF QUESTIONS, e.g. 20] original UTME-style multiple-choice questions on [TOPIC, e.g. Chemical equilibrium]\nfor [CLASS, e.g. SSS3] students. Write them in the style of the exam, not copied from past questions.\n\n- Give each question 4 options (A to D) with only one correct answer and believable wrong options\n- Mix the difficulty: about 30% easy, 50% medium, 20% hard\n- Keep each question short enough to answer in about 1 minute, as in the computer-based test\n- After all the questions, give the answer key with a one-line explanation for each\n- Name the JAMB syllabus topic or objective each question tests\n- Flag any question where you're unsure it matches the current syllabus",
+  "tips": [
+   "For a timed mock, ask: \"Turn these into a 30-minute practice test with no answers, then give the answer key separately.\"",
+   "Students can paste a wrong answer back into the AI and ask, \"Explain why my answer is wrong in simple steps.\""
+  ]
  },
  {
   "id": "large-class-low-resource",

@@ -1,6 +1,6 @@
 # Naija Teacher Prompts
 
-Free, open AI prompts for Nigerian teachers. Copy a prompt, fill in the blanks, paste it into any AI chatbot (Claude, ChatGPT, Gemini, Meta AI), and get a lesson plan, scheme of work, or WAEC/NECO/BECE-style questions aligned to the Nigerian curriculum (NERDC).
+Free, open AI prompts for Nigerian teachers. Copy a prompt, fill in the blanks, paste it into any AI chatbot (Claude, ChatGPT, Gemini, Meta AI), and get a lesson plan, scheme of work, or WAEC/NECO/JAMB-style questions aligned to the Nigerian curriculum (NERDC).
 
 Built by a classroom teacher, for classroom teachers. Contributions welcome.
 
@@ -12,7 +12,7 @@ Tried one? [Tell us how it went, or share your own prompt (1-minute form)](https
 
 ## Why this exists
 
-Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work with different syllabuses (NERDC Basic Education and Senior Secondary curricula), different exams (BECE, WAEC, NECO), large classes, mixed resources, and frequent power cuts. These prompts are written for that reality.
+Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work with different syllabuses (NERDC Basic Education and Senior Secondary curricula), different exams (WAEC, NECO, JAMB UTME), large classes, mixed resources, and frequent power cuts. These prompts are written for that reality.
 
 ## What's inside
 
@@ -20,7 +20,7 @@ Most AI prompt packs are written for US or UK classrooms. Nigerian teachers work
 | --- | --- |
 | `prompts/lesson-plans/` | Daily lesson plans and lesson notes in the format most Nigerian schools ask for |
 | `prompts/schemes-of-work/` | Termly schemes of work by week |
-| `prompts/assessment/` | Objective and theory questions in WAEC, NECO and BECE style, with marking guides |
+| `prompts/assessment/` | Objective and theory questions in WAEC, NECO and JAMB style, with marking guides |
 | `prompts/differentiation/` | Adapting a lesson for large classes, low-resource rooms, and learners who need support or extension |
 | `examples/` | Real outputs, checked by a teacher, so you can see what good looks like |
 

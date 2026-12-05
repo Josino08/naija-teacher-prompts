@@ -1,6 +1,6 @@
 # Daily Lesson Plan (any subject)
 
-**Subject:** Any  **Class:** Primary 1 to SSS3  **Exam link:** BECE / WAEC / NECO
+**Subject:** Any  **Class:** Primary 1 to SSS3  **Exam link:** WAEC / NECO / JAMB
 **Tested with:** not yet, add your result in an Issue
 
 ## Prompt

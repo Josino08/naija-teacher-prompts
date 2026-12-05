@@ -25,7 +25,7 @@ Not on GitHub? Use the [1-minute form](https://docs.google.com/forms/d/e/1FAIpQL
 ```markdown
 # [Title]
 
-**Subject:** [Subject]  **Class:** [JSS1–SSS3 or Primary 1–6]  **Exam link:** [BECE / WAEC / NECO / none]
+**Subject:** [Subject]  **Class:** [JSS1–SSS3 or Primary 1–6]  **Exam link:** [WAEC / NECO / JAMB / none]
 **Tested with:** [AI tool and date]
 
 Write blanks as `[LABEL, e.g. example]`. The website turns each one into a box for teachers to fill in.
