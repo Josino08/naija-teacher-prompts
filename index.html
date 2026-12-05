@@ -301,7 +301,7 @@ function checkSubject(v,c,ver,pid){const L=subjectsFor(c,ver,pid);const n=norm(v
  const where=pid==="jamb-style-questions"?"a JAMB UTME subject":`one of the ${c} subjects in ${ver==="revised"?"the new revised curriculum":"the pre-2025 curriculum"}`;
  const near=L.filter(x=>lev(norm(x),n)<=Math.max(2,Math.floor(n.length/5)));if(!sug.length&&near.length===1)return{ok:false,msg:`"${v}" isn't ${where}. Did you mean "${near[0]}"?`,fix:near[0]};
  const STOP=["studies","study","education","science","sciences","language","and","the","of","basic","general"];const part=L.filter(x=>norm(x).includes(n)||n.split(" ").some(w=>w.length>3&&!STOP.includes(w)&&norm(x).split(" ").includes(w))).slice(0,4);
- return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:" Choose it from the subject list."),list:L}}
+ return{ok:false,msg:`"${v}" isn't ${where}.`+(sug.length?` Did you mean ${sug.map(x=>'"'+x+'"').join(" or ")}?`:part.length?` Did you mean ${part.map(x=>'"'+x+'"').join(" or ")}?`:" Choose one from the subject list."),list:L}}
 function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 function blanks(t){return [...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]))]}
 function niceLabel(b){const k=b.indexOf(",");let l=k<0?b:b.slice(0,k),h=k<0?"":b.slice(k+1).trim();l=l.charAt(0)+l.slice(1).toLowerCase();return [l,h]}
