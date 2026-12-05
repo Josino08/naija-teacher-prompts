@@ -6,7 +6,7 @@
 ## Prompt
 
     Act as a Head of Department in a Nigerian secondary school.
-    Draft a [TERM, e.g. First] term scheme of work for [SUBJECT, e.g. Mathematics], [CLASS, e.g. SSS2].
+    Draft a [TERM, e.g. First Term] scheme of work for [SUBJECT, e.g. Mathematics], [CLASS, e.g. SSS2].
     Curriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.
 
     Show it as a table with columns: Week, Topic, Sub-topics, Learning objectives, Suggested activities, Resources.

@@ -9,7 +9,7 @@
     Write a lesson plan for:
     - Subject: [SUBJECT, e.g. Intermediate Science]
     - Class: [CLASS, e.g. JSS2]
-    - Term and week: [TERM AND WEEK, e.g. First Term, Week 4]
+    - Term: [TERM, e.g. First Term]
     - Topic: [TOPIC, e.g. Living things]
     - Sub-topic: [SUB-TOPIC, e.g. Characteristics of living things]
     - Duration: [DURATION, e.g. 40 minutes]
@@ -29,7 +29,7 @@
 
     Keep language simple enough for the class level. Use Nigerian names, places and examples.
     Curriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.
-    The term, week and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.
+    The term and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.
     Don't add a curriculum-check or verification section. Only if something I entered clearly doesn't belong to this subject and class, say so in one short line at the very end.
 
 ## Tips

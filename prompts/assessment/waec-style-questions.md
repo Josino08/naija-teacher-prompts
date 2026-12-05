@@ -6,7 +6,7 @@
 ## Prompt
 
     You are a WAEC examiner for [SUBJECT, e.g. Biology].
-    Write original questions on [TOPIC, e.g. Photosynthesis] for [CLASS, e.g. SSS2], in the style of WAEC/NECO but not copied from past papers:
+    Write original questions on [TOPIC, e.g. Photosynthesis] for [CLASS, e.g. SSS2], [TERM, e.g. First Term], in the style of WAEC/NECO but not copied from past papers:
     - [NUMBER OF OBJECTIVE QUESTIONS, e.g. 10] objective questions (options A to D), from easy to hard, with the answer key
     - [NUMBER OF THEORY QUESTIONS, e.g. 2] theory questions with sub-parts (a), (b), (c), and a marking guide showing marks per point
     State which skill each question tests (recall, understanding, application).

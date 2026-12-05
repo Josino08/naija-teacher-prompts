@@ -39,7 +39,7 @@ input.bad{border-color:#b42318;background:#fff5f4}select{width:100%;padding:11px
 <p>Free AI prompts for lesson plans, schemes of work and exam questions, built for Nigerian classrooms (NERDC, WAEC, NECO, JAMB).</p>
 <div class="steps"><span>1. Pick a prompt</span><span>2. Fill the blanks</span><span>3. Tap Open in AI</span></div></header>
 <main>
-<div class="note">Pick your class, then choose the subject from the list (or type it exactly as it appears in the NERDC curriculum for that class). The page checks it and tells the AI which curriculum to follow. Always check what the AI writes against your scheme and the official syllabus before teaching. Never type students' names.</div>
+<div class="note">Pick your class, then choose the subject from the list (or type it exactly as it appears in the NERDC curriculum for that class). Then pick the term and choose a topic from the NERDC topic list, or search for it. The page checks it and tells the AI which curriculum to follow. Always check what the AI writes against your scheme and the official syllabus before teaching. Never type students' names.</div>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
 <div class="share">
@@ -53,6 +53,9 @@ input.bad{border-color:#b42318;background:#fff5f4}select{width:100%;padding:11px
 <script>
 const P=__DATA__;
 __CURR__
+__TOPICS__
+const TERMS=["First Term","Second Term","Third Term"];
+function topicsFor(c,ver,sub){return ver==="revised"&&REVISED[c]&&TOPICS[c]&&TOPICS[c][sub]||null}
 const CLASSES=["Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS1","JSS2","JSS3","SSS1","SSS2","SSS3"];
 const SSS_ONLY={"waec-style-questions":1,"jamb-style-questions":1};
 const cats=["All",...new Set(P.map(p=>p.cat))];let cur="All";
@@ -89,6 +92,8 @@ function render(){
   const f=bl.map(b=>{const k=key(b),[l,h]=niceLabel(b);
    if(k==="CURRICULUM")return"";
    if(k==="CLASS")return `<label>Class</label><select data-b="${esc(b)}" data-k="CLASS"><option value="">Choose class</option>${classes.map(x=>`<option>${x}</option>`).join("")}</select>${hasCur?`<div class="cur">Curriculum: <select data-k="VER"><option value="auto">Auto</option><option value="revised">New revised</option><option value="old">Pre-2025</option></select> <span data-curlabel></span></div>`:""}`;
+   if(k==="TERM")return `<label>Term</label><select data-b="${esc(b)}" data-k="TERM"><option value="">Choose term</option>${TERMS.map(x=>`<option>${x}</option>`).join("")}</select>`;
+   if(k==="TOPIC")return `<label>Topic</label><div data-tbox><input type="search" data-k="TSEARCH" placeholder="Search topics, e.g. energy" autocomplete="off"><select data-k="TPICK" style="margin-top:6px"></select></div><input data-b="${esc(b)}" data-k="TOPIC" placeholder="${esc(h)}" autocomplete="off" style="margin-top:6px"><div class="cur" data-tnote></div><div class="err" data-terr></div>`;
    if(k==="SUBJECT")return `<label>Subject</label><select data-k="SUBPICK" disabled><option value="">Choose your class first</option></select><input data-b="${esc(b)}" data-k="SUBJECT" placeholder="or type the subject" autocomplete="off" style="margin-top:6px"><div class="err" data-err></div>`;
    return /lesson plan/i.test(l)?`<label>${esc(l)}</label><textarea data-b="${esc(b)}" rows="6" placeholder="${esc(h)}"></textarea>`:`<label>${esc(l)}</label><input data-b="${esc(b)}" placeholder="${esc(h)}">`}).join("");
   c.innerHTML=`<div class="cat">${esc(p.cat)}</div><h2>${esc(p.title)}</h2>
@@ -102,7 +107,30 @@ function render(){
   const q=s=>c.querySelector(s);
   const clsEl=q('[data-k="CLASS"]'),subEl=q('[data-k="SUBJECT"]'),verEl=q('[data-k="VER"]'),errEl=q("[data-err]"),pick=q('[data-k="SUBPICK"]'),btns=q(".btns");
   const ver=()=>{const cl=clsEl&&clsEl.value;if(!cl)return"revised";const v=verEl?verEl.value:"auto";return v==="auto"?autoVersion(cl):v};
-  function refresh(showErr){
+  const tS=q('[data-k="TSEARCH"]'),tP=q('[data-k="TPICK"]'),tIn=q('[data-k="TOPIC"]'),tBox=q("[data-tbox]"),tNote=q("[data-tnote]"),tErr=q("[data-terr]"),termEl=q('[data-k="TERM"]');
+  let tList=null;
+  function refreshTopic(showErr){
+   if(!tIn)return true;
+   const cl=clsEl?clsEl.value:"",sb=subEl?subEl.value:"";
+   const okSub=!subEl||(cl&&checkSubject(sb,cl,ver(),p.id).ok);
+   tList=okSub&&cl?topicsFor(cl,ver(),sb):null;
+   if(!tList){tBox.style.display="none";tIn.style.display="";
+    tNote.textContent=!cl||!okSub?"Choose your class and subject first to see the NERDC topic list.":"NERDC hasn't published a topic list for this class and subject yet, so type your topic.";
+    tErr.classList.remove("show");return true}
+   tBox.style.display="";tIn.style.display="none";
+   const all=tList.reduce((n,g)=>n+g[1].length,0);
+   const s=tS.value.trim().toLowerCase();const words=s.split(/\s+/).filter(Boolean);
+   const m=x=>words.every(w=>x.toLowerCase().includes(w));
+   const groups=tList.map(([th,ts])=>[th,ts.filter(x=>!s||m(x)||m(th))]).filter(g=>g[1].length);
+   const n=groups.reduce((a,g)=>a+g[1].length,0);
+   const cur=tIn.value;
+   tP.innerHTML=`<option value="">${s?(n?`Choose topic (${n} of ${all} match)`:"No topic matches your search"):`Choose topic (${all} topics)`}</option>`+groups.map(([th,ts])=>`<optgroup label="${esc(th||"Topics")}">${ts.map(x=>`<option${x===cur?" selected":""}>${esc(x)}</option>`).join("")}</optgroup>`).join("");
+   tNote.textContent=`All ${all} topics from the NERDC curriculum for ${sb}, ${cl}, grouped by theme. NERDC doesn't split topics by term, so follow your school's scheme of work.`;
+   const inList=tList.some(g=>g[1].includes(cur));
+   if(inList){tErr.classList.remove("show");return true}
+   tErr.textContent=s&&!n?"No topic matches. Try a shorter word, or clear the search.":"Choose a topic from the list.";tErr.classList.toggle("show",!!showErr);return false}
+  function refresh(showErr){const a=refreshSub(showErr),b=refreshTopic(showErr),ok=a&&b;btns.classList.toggle("off",!ok);return ok}
+  function refreshSub(showErr){
    const cl=clsEl?clsEl.value:"";
    if(verEl){q("[data-curlabel]").textContent=cl?(verEl.value==="auto"?"("+(autoVersion(cl)==="revised"?"new revised":"pre-2025, new one not yet published")+" for "+cl+")":""):""}
    if(!subEl){btns.classList.remove("off");return true}
@@ -111,11 +139,12 @@ function render(){
    const r=checkSubject(subEl.value,cl,ver(),p.id);
    if(r.ok){subEl.value=r.name;subEl.classList.remove("bad");errEl.classList.remove("show");btns.classList.remove("off");return true}
    errEl.textContent=r.msg;const show=showErr||subEl.value.trim().length>0;errEl.classList.toggle("show",show);subEl.classList.toggle("bad",show&&!!subEl.value.trim());btns.classList.add("off");return false}
-  [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));if(pick)pick.addEventListener("change",()=>{subEl.value=pick.value;refresh(!!pick.value)});
+  [clsEl,verEl].forEach(e=>e&&e.addEventListener("change",()=>refresh(false)));
+  if(tP){tP.addEventListener("change",()=>{tIn.value=tP.value;refresh(true)});tS.addEventListener("input",()=>refresh(false))}if(pick)pick.addEventListener("change",()=>{subEl.value=pick.value;refresh(!!pick.value)});
   if(subEl){subEl.addEventListener("change",()=>refresh(true));subEl.addEventListener("blur",()=>refresh(true));subEl.addEventListener("input",()=>{const cl=clsEl.value;if(cl&&checkSubject(subEl.value,cl,ver(),p.id).ok)refresh(false);else{btns.classList.add("off");subEl.classList.remove("bad");errEl.classList.remove("show")}})}
   function fill(){let t=p.prompt;c.querySelectorAll("[data-b]").forEach(i=>{const v=i.value.trim();t=t.split("["+i.dataset.b+"]").join(v||"["+i.dataset.b+"]")});
    const cb=bl.find(b=>key(b)==="CURRICULUM");if(cb)t=t.split("["+cb+"]").join(curText(clsEl?clsEl.value:"",ver(),subEl?subEl.value:""));return t}
-  function ready(){if(refresh(true))return true;(subEl&&clsEl.value?subEl:clsEl).focus();toast(errEl?errEl.textContent:"Fill in the class and subject");return false}
+  function ready(){if(refresh(true))return true;if(!refreshSub(false)){(subEl&&clsEl.value?subEl:clsEl).focus();toast(errEl?errEl.textContent:"Fill in the class and subject")}else{tP.focus();toast(tErr.textContent)}return false}
   q(".open").onclick=()=>{q(".form").classList.toggle("show")};
   q("[data-copy]").onclick=async()=>{if(!ready())return;const t=fill();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("Copied. Paste it into your AI app")};
   c.querySelectorAll("[data-ai]").forEach(a=>a.onclick=e=>{e.preventDefault();if(!ready())return;const t=encodeURIComponent(fill());

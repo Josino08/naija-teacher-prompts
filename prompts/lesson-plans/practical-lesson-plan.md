@@ -6,7 +6,7 @@
 ## Prompt
 
     You are an experienced Nigerian teacher. Write a [DURATION, e.g. 40 minutes] lesson plan for
-    [SUBJECT, e.g. Intermediate Science], [CLASS, e.g. JSS2], on the topic [TOPIC, e.g. Soil types].
+    [SUBJECT, e.g. Intermediate Science], [CLASS, e.g. JSS2], on the topic [TOPIC, e.g. Soil types], [TERM, e.g. First Term].
 
     Equipment available: [EQUIPMENT, e.g. 10 working computers for 60 students, a few lab items, or nothing].
     Include:
@@ -17,7 +17,7 @@
     - One theory question with a marking guide
     Use the standard Nigerian lesson-plan headings.
     Curriculum: [CURRICULUM, e.g. the revised 2025 NERDC curriculum]. Use the subject name exactly as written above.
-    The term, week and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.
+    The term and topic come from my school's approved scheme of work, so use them as given and don't question where they sit in the syllabus.
     Don't add a curriculum-check or verification section. Only if something I entered clearly doesn't belong to this subject and class, say so in one short line at the very end.
 
 ## Tips
